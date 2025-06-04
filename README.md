@@ -40,6 +40,7 @@ To see logs from scorecard-tools set DEBUG=True in .env file.
 ## Usage
 
 import predict
+
 model_response = predict.main(external_id, req_body)
 
 ## Test
