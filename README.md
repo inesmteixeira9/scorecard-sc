@@ -10,9 +10,11 @@ scorecard-sc/
 ├── predict.py          
 ├── test_predict.py   
 ├── s3_io.py                  
+├── 📁 notebooks
 ├── 📁 models/
 │    ├── numx_final_model_catboost.pkl
 │    └── set_final_model_catboost_calibrated.sav
+├── clean_notebooks.py    # Run before pushing to avoid output cells in git
 ├── .gitignore
 ├── requirements.txt
 └── README.md
