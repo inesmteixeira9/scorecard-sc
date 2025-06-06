@@ -37,10 +37,22 @@ def save_cleaned_notebook(notebook_path):
     with notebook_path.open('w', encoding='utf-8') as f:
         nbformat.write(nb, f)
 
-
     logging.info(f"Cleared outputs and saved original notebook: {notebook_path}")
 
-for filename in os.listdir('notebooks/'):
-    if filename.endswith('.ipynb') and not filename.endswith('_with_outputs.ipynb'):
-        full_path = os.path.join('notebooks/', filename)
-        save_cleaned_notebook(full_path)
+
+
+if __name__ == '__main__':
+    notebooks_dir = 'notebooks/'
+    for filename in os.listdir(notebooks_dir):
+        if filename.endswith('.ipynb') and not filename.endswith('_with_outputs.ipynb'):
+            # Get the base name without ".ipynb"
+            base_name = filename[:-6]
+            output_filename = f"{base_name}_with_outputs.ipynb"
+            output_path = os.path.join(notebooks_dir, output_filename)
+
+            # Only process if the output version doesn't already exist
+            if not os.path.exists(output_path):
+                full_path = os.path.join(notebooks_dir, filename)
+                save_cleaned_notebook(full_path)
+            else:
+                logging.info(f"Already cleaned: {filename}")
