@@ -1,0 +1,19 @@
+{
+    "path_proj": "C://Users//u0953//Backup D//GitLab//ds//projects//SC_scorecard_2022",
+    "local_path": "//CBARVEDUI//SAS_End_Files//DCR//PRD//SC 2022",
+    "dt_analise": "20241001",
+    "dt_analise_factos": "20240901",
+    "key_product": 1,
+    "dt_start": "20170101",
+    "dt_end": "20240930",
+    "dt_start_sw": "20220101",
+    "dt_end_sw": "20221231",
+    "dt_start_oot": "20230101",
+    "dt_end_oot": "20230630",
+    "dt_start_rw": "20230701",
+    "dt_end_rw": "20231231",
+    "dt_start_data_gathering": "20170101",
+    "dt_start_data_rep": "20180101",
+    "conn": "mssql+pyodbc://cblorlas/DC_AGMR?Trusted_Connection=yes&driver=ODBC+Driver+13+for+SQL+Server",
+    "fetch": "all"
+}
