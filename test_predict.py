@@ -156,29 +156,7 @@ if __name__ == '__main__':
                 'dadosICC3_var17': 'N/A',
                 'dadosICC3_var28': 'N/A',
                 'dadosCli1_NIFcliente': 211870781,
-                'dadosCli2_NIFcliente': -99999,
-                'numx_Cli12_CRC_cc_rev_max': 0.9539748953974896,
-                'numx_Cli12_CRC_ValResp_CredPot_max': 297.0,
-                'numx_Cli12_CRC_Cons_Cred_Perc_max': 0.5518839282860887,
-                'numx_Cli12_CRC_Hab_Cred_Perc_max': 0.0,
-                'numx_Cli12_Idade_sum': 40.312942770898786,
-                'catx_Cli12_Rend_sum': '(1000.0, 1500.0]',
-                'numx_ICC_Cli12_var23_max': 87.0,
-                'numx_ICC_Cli12_var24_max': 0.0,
-                'numx_ICC_Cli12_PSCs_max': 0.0,
-                'numx_Cli12_Var_Exp_12m_max': 5864.879999999999,
-                'Cli12RejApps12m': 0.0,
-                'exclInsolvency': False,
-                'exclWoff500': False,
-                'exclWoff50': False,
-                'exclHousing': False,
-                'exclAge': False,
-                'exclProfession': False,
-                'exclOverdue50': False,
-                'exclRenegotiated': False,
-                'exclBadUs': False,
-                'exclDEV': False,
-                'numx_final_model_ml_pred_prob': 0.40684230020448603
+                'dadosCli2_NIFcliente': -99999
             }
         }
         context=None
