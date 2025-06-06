@@ -1,6 +1,5 @@
 setuptools==58.1.0
 wheel==0.45.1
-scorecard-tools==0.1.0
 python-dotenv==1.1.0
 catboost==1.2.7
 numpy==1.23.5
