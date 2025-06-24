@@ -61,3 +61,7 @@ model_response = predict.main(external_id, req_body)
 ```python
 python test_predict.py
 ```
+
+
+
+#TODO - JM pedir autorização para criar venv
