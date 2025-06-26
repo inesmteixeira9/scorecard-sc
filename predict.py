@@ -1,11 +1,47 @@
-from scorecard_tools import build_features as bf
+import logging
+import os
+import json
+from decimal import Decimal
 import pickle
 import numpy as np
 import pandas as pd
 import scipy
-from decimal import Decimal
+from scorecard_tools import build_features as bf
 
-def main(externalID, resIN):
+#
+#Endpoint should be called with the model_name and external_id as a parameter
+#
+def run_module(event, context):
+
+    try:
+        logger = logging.getLogger()
+        logger.setLevel(logging.INFO)
+
+        model_name = event['model_name']
+        external_id = event['external_id']
+        req_body = event['body']
+        logger.info("Starting model " + model_name + " for externalID " + external_id)
+        ## O vosso modelo corre aqui
+        model_response = get_predict(external_id, req_body)
+        ##   
+
+        logger.info("Ending model " + model_name + " for externalID " + external_id)
+        return {
+            'statusCode': 200,
+            'headers': {'Content-Type': 'application/json'},
+            'body': json.dumps({"modelID": model_name, "externalID": external_id, "Result": model_response})
+        }
+
+
+    except RuntimeError as e:
+        logger.error("Error : modelID " + model_name  + " externalID " + external_id + " error " + str(e) )
+        return {
+            'statusCode': 400,
+            'headers': {'Content-Type': 'application/json'},
+            'body': json.dumps({'message': str(e)})
+        }
+ 
+def get_predict(externalID, resIN):
     """Generates prediction
 
     Args:

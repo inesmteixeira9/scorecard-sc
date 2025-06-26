@@ -1,7 +1,8 @@
+import predict
+from decimal import Decimal
 import logging
 import os
 import json
-import predict
 from decimal import Decimal
 from dotenv import load_dotenv
 import pprint
@@ -10,44 +11,13 @@ load_dotenv()
 debug_str = os.getenv('DEBUG', 'False')  # Provide a default if not set
 debug_mode = debug_str.lower() in ('true', '1', 'yes', 'on')
 
+testing_logger = logging.getLogger()
+
 if debug_mode:
     # Enable logs for scorecard-tools
     logging.basicConfig(level=logging.DEBUG, format='%(name)s - %(levelname)s - %(message)s')
     logging.getLogger('scorecard_tools').setLevel(logging.DEBUG)
 
-#
-#Endpoint should be called with the model_name and external_id as a parameter
-#
-def run_module(event, context):
-
-    try:
-        logger = logging.getLogger()
-        logger.setLevel(logging.INFO)
-
-        model_name = event['model_name']
-        external_id = event['external_id']
-        req_body = event['body']
-        logger.info("Starting model " + model_name + " for externalID " + external_id)
-        ## O vosso modelo corre aqui
-        model_response = predict.main(external_id, req_body)
-        ##   
-
-        logger.info("Ending model " + model_name + " for externalID " + external_id)
-        return {
-            'statusCode': 200,
-            'headers': {'Content-Type': 'application/json'},
-            'body': json.dumps({"modelID": model_name, "externalID": external_id, "Result": model_response})
-        }
-
-
-    except RuntimeError as e:
-        logger.error("Error : modelID " + model_name  + " externalID " + external_id + " error " + str(e) )
-        return {
-            'statusCode': 400,
-            'headers': {'Content-Type': 'application/json'},
-            'body': json.dumps({'message': str(e)})
-        }
- 
  
 if __name__ == '__main__':
     try:
@@ -160,10 +130,10 @@ if __name__ == '__main__':
             }
         }
         context=None
-        response=run_module(event, context)
+        response=predict.run_module(event, context)
         pprint.pprint(json.loads(response['body']))
-        logging.info(f" headers: {response['headers']}")
-        logging.info(f" statusCode: {response['statusCode']}")
+        testing_logger.info(f" headers: {response['headers']}")
+        testing_logger.info(f" statusCode: {response['statusCode']}")
     except Exception as e:
-        logging.error(e)
+        testing_logger.error(e)
         raise e
