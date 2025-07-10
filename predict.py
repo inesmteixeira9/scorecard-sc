@@ -11,7 +11,7 @@ from scorecard_tools import build_features as bf
 #
 #Endpoint should be called with the model_name and external_id as a parameter
 #
-def run_module(event, context):
+def run_model(event, context):
 
     try:
         logger = logging.getLogger()
