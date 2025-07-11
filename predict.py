@@ -9,7 +9,8 @@ import scipy
 from scorecard_tools import build_features as bf
 
 logger = logging.getLogger()
-logger.setLevel(os.getenv('LOG_LEVEL', 'INFO'))
+logger.setLevel(os.environ['LOG_LEVEL'] or 'INFO')
+
 #
 #Endpoint should be called with the model_name and external_id as a parameter
 #
