@@ -16,8 +16,8 @@ logger.setLevel(os.environ['LOG_LEVEL'] or 'INFO')
 def run_model(event, context):
 
     try:
-        model_name = event['model_name']
-        external_id = event['external_id']
+        model_name = event['queryStringParameters'].get('model_name')
+        external_id = event['queryStringParameters'].get('external_id')
         req_body = event['body']
         logger.info(f"Starting model {model_name} for externalID {external_id}")
         ## O vosso modelo corre aqui
