@@ -8,15 +8,14 @@ import pandas as pd
 import scipy
 from scorecard_tools import build_features as bf
 
+logger = logging.getLogger()
+logger.setLevel(os.environ['LOG_LEVEL]', 'INFO')
 #
 #Endpoint should be called with the model_name and external_id as a parameter
 #
 def run_model(event, context):
 
     try:
-        logger = logging.getLogger()
-        logger.setLevel(logging.INFO)
-
         model_name = event['model_name']
         external_id = event['external_id']
         req_body = event['body']
