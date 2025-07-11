@@ -22,8 +22,10 @@ if debug_mode:
 if __name__ == '__main__':
     try:
         event = {
-            'model_name': 'sc',
-            'external_id': '10004305943',
+            'queryStringParameters': {
+                'model_name': 'sc',
+                'external_id': '10004305943'
+            },
             'body': {
                 'OrderID': '2025.0012308508',
                 'ExternalID': '10004305943',
@@ -130,7 +132,7 @@ if __name__ == '__main__':
             }
         }
         context=None
-        response=predict.run_module(event, context)
+        response=predict.run_model(event, context)
         pprint.pprint(json.loads(response['body']))
         testing_logger.info(f" headers: {response['headers']}")
         testing_logger.info(f" statusCode: {response['statusCode']}")
