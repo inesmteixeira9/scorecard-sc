@@ -9,7 +9,7 @@ import scipy
 from scorecard_tools import build_features as bf
 
 logger = logging.getLogger()
-logger.setLevel(os.environ['LOG_LEVEL]', 'INFO')
+logger.setLevel(os.environ['LOG_LEVEL'] or 'INFO')
 #
 #Endpoint should be called with the model_name and external_id as a parameter
 #
@@ -19,21 +19,20 @@ def run_model(event, context):
         model_name = event['model_name']
         external_id = event['external_id']
         req_body = event['body']
-        logger.info("Starting model " + model_name + " for externalID " + external_id)
+        logger.info(f"Starting model {model_name} for externalID {external_id}")
         ## O vosso modelo corre aqui
         model_response = get_predict(external_id, req_body)
         ##   
 
-        logger.info("Ending model " + model_name + " for externalID " + external_id)
+        logger.info(f"Ending model {model_name} for externalID {external_id}")
         return {
             'statusCode': 200,
             'headers': {'Content-Type': 'application/json'},
             'body': json.dumps({"modelID": model_name, "externalID": external_id, "Result": model_response})
         }
 
-
     except RuntimeError as e:
-        logger.error("Error : modelID " + model_name  + " externalID " + external_id + " error " + str(e) )
+        logger.error(f"Error: error {str(e)}")
         return {
             'statusCode': 400,
             'headers': {'Content-Type': 'application/json'},
