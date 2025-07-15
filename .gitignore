@@ -1,2 +1,5 @@
 *.pyc
 *_with_outputs.ipynb
+Dockerfile
+pip.conf
+.dockerignore

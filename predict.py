@@ -13,12 +13,14 @@ logger.setLevel(os.getenv('LOG_LEVEL', 'INFO'))
 #
 #Endpoint should be called with the model_name and external_id as a parameter
 #
-def run_model(event, context):
+def run_model(event: dict, context):
 
     try:
         model_name = event['queryStringParameters'].get('model_name')
         external_id = event['queryStringParameters'].get('external_id')
         req_body = event['body']
+        print(type(event['body']))
+        
         logger.info(f"Starting model {model_name} for externalID {external_id}")
         ## O vosso modelo corre aqui
         model_response = get_predict(external_id, req_body)
@@ -46,7 +48,6 @@ def get_predict(externalID, resIN):
         externalID (_type_): _description_
         resIN (_type_): _description_
     """
-    
     with open('models/numx_final_model_catboost.pkl', 'rb') as f:
         modelC = pickle.load(f)
 
@@ -54,7 +55,7 @@ def get_predict(externalID, resIN):
         calib = pickle.load(f)
     
     out1 = {}
-
+    
     out1['numx_Cli12_CRC_cc_rev_max'] = bf.set_Cli12_agg(bf.float_filter(bf.set_CRC_cc_rev((resIN["OrderID"],
                         resIN["cRCCli1_var02"],
                         resIN["cRCCli1_var03"],
