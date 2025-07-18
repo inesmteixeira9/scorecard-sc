@@ -1,5 +1,4 @@
 import logging
-import os
 import json
 from decimal import Decimal
 import pickle
@@ -7,7 +6,7 @@ import numpy as np
 import pandas as pd
 import scipy
 from scorecard_tools import build_features as bf
-
+import os
 logger = logging.getLogger()
 logger.setLevel(os.environ['LOG_LEVEL'] or 'INFO')
 
@@ -42,7 +41,7 @@ def run_model(event: dict, context):
             'body': json.dumps({'message': str(e)})
         }
  
-def get_predict(externalID, resIN: dict):
+def get_predict(externalID, resIN):
     """Generates prediction
 
     Args:
@@ -536,4 +535,41 @@ def get_predict(externalID, resIN: dict):
     for key, value in resIN.items():
         if isinstance(value, Decimal):
             resIN[key] = str(value)
-    return resIN
+    
+    output_cols = [
+        'Cli12RejApps12m',
+        'ExternalID',
+        'OrderID',
+        'catx_Cli12_Rend_sum',
+        'exclAge',
+        'exclBadUs',
+        'exclDEV',
+        'exclHousing',
+        'exclInsolvency',
+        'exclOverdue50',
+        'exclProfession',
+        'exclRenegotiated',
+        'exclWoff50',
+        'exclWoff500',
+        'numx_Cli12_CRC_Cons_Cred_Perc_max',
+        'numx_Cli12_CRC_Hab_Cred_Perc_max',
+        'numx_Cli12_CRC_ValResp_CredPot_max',
+        'numx_Cli12_CRC_cc_rev_max',
+        'numx_Cli12_Idade_sum',
+        'numx_Cli12_Var_Exp_12m_max',
+        'numx_ICC_Cli12_PSCs_max',
+        'numx_ICC_Cli12_var23_max',
+        'numx_ICC_Cli12_var24_max',
+        'numx_final_model_catboost_calibrated',
+        'numx_final_model_catboost_calibrated12',
+        'numx_final_model_catboost_calibrated_logodds',
+        'numx_final_model_catboost_calibrated_logodds12',
+        'numx_final_model_catboost_calibrated_logodds_score',
+        'numx_final_model_catboost_calibrated_logodds_score12',
+        'numx_final_model_ml_pred_prob',
+        'pd12',
+        'saida_Workflow',
+        'scoreML',
+        'scoreML_cut']
+    
+    return {k: resIN[k] for k in output_cols}
