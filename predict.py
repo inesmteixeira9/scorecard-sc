@@ -567,7 +567,6 @@ def get_predict(externalID, resIN):
         'numx_final_model_catboost_calibrated_logodds_score12',
         'numx_final_model_ml_pred_prob',
         'pd12',
-        'saida_Workflow',
         'scoreML',
         'scoreML_cut']
     
