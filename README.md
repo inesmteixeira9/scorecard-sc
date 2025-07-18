@@ -21,7 +21,7 @@ scorecard-sc/
 └── README.md
 ```
 
-## Getting started
+## Getting Started
 
 Create a Personal Access Token (PAT) in Profile  → Preferences → Access Tokens with at least the following permissions: read_repository and write_repository.
 
@@ -34,10 +34,21 @@ git clone https://gitlab.devtools.awsdomain.crb/credibom/data-projects/mci/score
 When prompted, write your user and password is the PAT created.
 
 
+#### Virtual Environment
+
+```bash
+cd "C:\Users\u1216\OneDrive - Groupe Crédit Agricole\venvs\scorecard-sc-env"
+.\Scripts\Activate
+cd "C:\Users\u1216\projects\scorecard-sc"
+```
+
+
+#### Scorecard Tools Package
+
 To install scorecard_tools (internal package) run:
 
 <b>Option 1:</b>
-1. Create a pip.ini file in C:\Users\u1216\AppData\Roaming\pip with the following text:
+1. Create a pip.ini file in C:\Users\<user>\AppData\Roaming\pip with the following text:
 ```text
 [global]
 index = https://nexus.devtools.awsdomain.crb/repository/pypi-repos/pypi
@@ -50,24 +61,31 @@ trusted-host = nexus.devtools.awsdomain.crb
 pip install scorecard_tools
 ```
 
-<b>Option 2:</b>
+<b>Option 2: Install gitlab version</b>
 1. Run install command
 ```bash
 pip install --no-deps --no-use-pep517 git+https://gitlab.devtools.awsdomain.crb/credibom/data-projects/mci/scorecard-tools.git
 ```
 
 2. If you need to update scorecard_tools run:
-```
+```bash
 pip install --upgrade --force-reinstall --no-deps --no-use-pep517 git+https://gitlab.devtools.awsdomain.crb/credibom/data-projects/mci/scorecard-tools.git
 ```
 
-## Debug
 
-To see logs from scorecard-tools set DEBUG=True in .env file.
+<b>Option 3: Install local version</b>
+```bash
+pip install ../scorecard-tools/dist/scorecard_tools-0.1.0-py3-none-any.whl
+```
 
 
-## Test
-
-```python
+## Test predict
+```python 
 python -m dev.test_predict
+```
+
+## Clean notebooks before pushing code to gitlab
+
+```python 
+python -m scorecard_tools.clean_notebooks
 ```
