@@ -19,8 +19,8 @@ def run_model(event: dict, context):
     try:
         model_name = event['queryStringParameters'].get('model_name')
         external_id = event['queryStringParameters'].get('external_id')
-        req_body = event['body']
-        print(type(event['body']))
+       
+        req_body = json.loads(event['body'])
         
         logger.info(f"Starting model {model_name} for externalID {external_id}")
         ## O vosso modelo corre aqui
@@ -42,7 +42,7 @@ def run_model(event: dict, context):
             'body': json.dumps({'message': str(e)})
         }
  
-def get_predict(externalID, resIN):
+def get_predict(externalID, resIN: dict):
     """Generates prediction
 
     Args:
@@ -54,7 +54,7 @@ def get_predict(externalID, resIN):
 
     with open('models/set_final_model_catboost_calibrated.sav', 'rb') as f:
         calib = pickle.load(f)
-    
+
     out1 = {}
     
     out1['numx_Cli12_CRC_cc_rev_max'] = bf.set_Cli12_agg(bf.float_filter(bf.set_CRC_cc_rev((resIN["OrderID"],
