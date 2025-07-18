@@ -2,9 +2,9 @@ import logging
 import json
 from decimal import Decimal
 import pickle
-import numpy as np
-import pandas as pd
-import scipy
+from numpy import inf, nan, sqrt, log
+from pandas import cut, Series
+from scipy import special
 from scorecard_tools import build_features as bf
 import os
 logger = logging.getLogger()
@@ -205,7 +205,7 @@ def get_predict(externalID, resIN):
                     )
                 )),
                 var_agg="sum",
-            ),[-np.inf,1000,1500,2000,np.inf])
+            ),[-inf,1000,1500,2000,inf])
     
     
     
@@ -239,7 +239,7 @@ def get_predict(externalID, resIN):
     if (bf.is_number(w) and f2k != 0):
         out1['numx_ICC_Cli12_PSCs_max'] = (w/f2k if w/f2k <=1 else 1) 
     else:
-        out1['numx_ICC_Cli12_PSCs_max'] = (0 if f2k!=0 else np.nan)
+        out1['numx_ICC_Cli12_PSCs_max'] = (0 if f2k!=0 else nan)
     
     out1['numx_Cli12_Var_Exp_12m_max'] = bf.set_Cli12_agg(
                 bf.float_filter(bf.set_Cli_Var_Exp_12m(
@@ -485,20 +485,20 @@ def get_predict(externalID, resIN):
     
     for kk in out1.keys():
         resIN[kk] = out1[kk]
-    resIN['numx_final_model_ml_pred_prob'] = modelC.predict_proba(pd.Series(out1)[modelC.feature_names_])[1]
+    resIN['numx_final_model_ml_pred_prob'] = modelC.predict_proba(Series(out1)[modelC.feature_names_])[1]
 
     fn = modelC.feature_names_
 
-    resIN['numx_final_model_catboost_calibrated'] = calib.calibrated_classifiers_[0].predict_proba(pd.Series([resIN[w] for w in fn],index=fn).to_frame().T)[:,1][0]
-    resIN['numx_final_model_catboost_calibrated12'] = 1 - np.sqrt(1-resIN['numx_final_model_catboost_calibrated'])
+    resIN['numx_final_model_catboost_calibrated'] = calib.calibrated_classifiers_[0].predict_proba(Series([resIN[w] for w in fn],index=fn).to_frame().T)[:,1][0]
+    resIN['numx_final_model_catboost_calibrated12'] = 1 - sqrt(1-resIN['numx_final_model_catboost_calibrated'])
     
-    log_odds = scipy.special.logit(resIN['numx_final_model_catboost_calibrated'])
-    log_odds12 = scipy.special.logit(resIN['numx_final_model_catboost_calibrated12'])
+    log_odds = special.logit(resIN['numx_final_model_catboost_calibrated'])
+    log_odds12 = special.logit(resIN['numx_final_model_catboost_calibrated12'])
     pdo = 20
-    factor = pdo/np.log(2)
+    factor = pdo/log(2)
     base_score = 500
     odd_ratio = 3 
-    offset = base_score - factor*np.log(odd_ratio)
+    offset = base_score - factor*log(odd_ratio)
     #offset
     
     scores = offset - factor* log_odds
@@ -525,8 +525,8 @@ def get_predict(externalID, resIN):
     resIN['pd12'] = resIN['numx_final_model_catboost_calibrated12']
     resIN['scoreML'] = resIN['numx_final_model_catboost_calibrated_logodds_score12']
     
-    bbinss = [  -np.inf, 536.17, 550.14, 570.26, 589.62,    np.inf]
-    resIN['scoreML_cut'] = pd.cut(pd.Series(resIN['scoreML']),bbinss, labels=['BS2','BS3','BS4','BS5','BS6']).values[0]
+    bbinss = [  -inf, 536.17, 550.14, 570.26, 589.62,    inf]
+    resIN['scoreML_cut'] = cut(Series(resIN['scoreML']),bbinss, labels=['BS2','BS3','BS4','BS5','BS6']).values[0]
     
     if resIN['exclDEV'] == 1:
         resIN['scoreML_cut'] = 'BS1'
