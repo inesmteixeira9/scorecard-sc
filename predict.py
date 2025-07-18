@@ -6,34 +6,34 @@ import numpy as np
 import pandas as pd
 import scipy
 from scorecard_tools import build_features as bf
+import os
+logger = logging.getLogger()
+logger.setLevel(os.environ['LOG_LEVEL'] or 'INFO')
 
 #
 #Endpoint should be called with the model_name and external_id as a parameter
 #
-def run_module(event, context):
+def run_model(event: dict, context):
 
     try:
-        logger = logging.getLogger()
-        logger.setLevel(logging.INFO)
-
-        model_name = event['model_name']
-        external_id = event['external_id']
+        model_name = event['queryStringParameters'].get('model_name')
+        external_id = event['queryStringParameters'].get('external_id')
         req_body = event['body']
-        logger.info("Starting model " + model_name + " for externalID " + external_id)
+        
+        logger.info(f"Starting model {model_name} for externalID {external_id}")
         ## O vosso modelo corre aqui
         model_response = get_predict(external_id, req_body)
         ##   
 
-        logger.info("Ending model " + model_name + " for externalID " + external_id)
+        logger.info(f"Ending model {model_name} for externalID {external_id}")
         return {
             'statusCode': 200,
             'headers': {'Content-Type': 'application/json'},
             'body': json.dumps({"modelID": model_name, "externalID": external_id, "Result": model_response})
         }
 
-
     except RuntimeError as e:
-        logger.error("Error : modelID " + model_name  + " externalID " + external_id + " error " + str(e) )
+        logger.error(f"Error: error {str(e)}")
         return {
             'statusCode': 400,
             'headers': {'Content-Type': 'application/json'},
@@ -47,7 +47,6 @@ def get_predict(externalID, resIN):
         externalID (_type_): _description_
         resIN (_type_): _description_
     """
-    
     with open('models/numx_final_model_catboost.pkl', 'rb') as f:
         modelC = pickle.load(f)
 
