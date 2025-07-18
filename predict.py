@@ -13,7 +13,7 @@ logger.setLevel(os.environ['LOG_LEVEL'] or 'INFO')
 #
 #Endpoint should be called with the model_name and external_id as a parameter
 #
-def run_model(event: dict, context):
+def run_model(event, context):
 
     try:
         model_name = event['queryStringParameters'].get('model_name')
