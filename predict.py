@@ -18,8 +18,8 @@ def run_model(event, context):
     try:
         model_name = event['queryStringParameters'].get('model_name')
         external_id = event['queryStringParameters'].get('external_id')
-       
-        req_body = json.loads(event['body'])
+        
+        req_body = event['body']
         
         logger.info(f"Starting model {model_name} for externalID {external_id}")
         ## O vosso modelo corre aqui
@@ -40,7 +40,7 @@ def run_model(event, context):
             'headers': {'Content-Type': 'application/json'},
             'body': json.dumps({'message': str(e)})
         }
- 
+
 def get_predict(externalID, resIN):
     """Generates prediction
 
@@ -48,6 +48,7 @@ def get_predict(externalID, resIN):
         externalID (_type_): _description_
         resIN (_type_): _description_
     """
+    
     with open('models/numx_final_model_catboost.pkl', 'rb') as f:
         modelC = pickle.load(f)
 
