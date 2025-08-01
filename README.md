@@ -36,11 +36,47 @@ When prompted, write your user and password is the PAT created.
 
 #### Virtual Environment
 
+1. Create virtual env with
+```bash
+python -m venv scorecard-sc-env
+```
+
+If ypu get the message below while trying to create venv, create it in a C:\Users\u1216\OneDrive - Groupe Crédit Agricole dir.
+"Error: [WinError 1260] This program is blocked by group policy. For more information, contact your system administrator"
+
+
+2. Activate venv
+```bash
+.\Scripts\Activate
+```
+
+or
+
 ```bash
 cd "C:\Users\u1216\OneDrive - Groupe Crédit Agricole\venvs\scorecard-sc-env"
 .\Scripts\Activate
 cd "C:\Users\u1216\projects\scorecard-sc"
 ```
+
+3. Install requirements
+```bash
+pip install -r requirements.txt
+```
+
+#### Use Virtual Environment on notebooks
+
+Install kernelspec scorecard-sc-env in virtual environment
+
+Virtual Env must be deactivated. If already deactivated, skip this step.
+```bash
+Deactivate
+```
+
+```bash
+python -m ipykernel install --user --name=scorecard-sc-env --display-name "scorecard-sc env"
+```
+
+Open notebook and click on the selected kernel on the top right and then click on change kernel to 'scorecard-sc-env'
 
 
 #### Scorecard Tools Package
@@ -48,7 +84,7 @@ cd "C:\Users\u1216\projects\scorecard-sc"
 To install scorecard_tools (internal package) run:
 
 <b>Option 1:</b>
-1. Create a pip.ini file in C:\Users\<user>\AppData\Roaming\pip with the following text:
+1. Create a folder pip in C:\Users\<user>\AppData\Roaming and create a pip.ini file in C:\Users\<user>\AppData\Roaming\pip with the following text:
 ```text
 [global]
 index = https://nexus.devtools.awsdomain.crb/repository/pypi-repos/pypi
