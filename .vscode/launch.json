@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Module",
+            "type": "python",
+            "request": "launch",
+            "python": "C:\\Users\\u1216\\OneDrive - Groupe Crédit Agricole\\venvs\\scorecard-sc-env312\\Scripts\\python.exe",
+            "module": "dev.test_predict",
+            "justMyCode": true,
+
+        }
+    ]
+}
