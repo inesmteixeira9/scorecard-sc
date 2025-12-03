@@ -53,7 +53,7 @@ If ypu get the message below while trying to create venv, create it in a C:\User
 or
 
 ```bash
-cd "C:\Users\u1216\OneDrive - Groupe Crédit Agricole\venvs\scorecard-sc-env"
+cd "C:\Users\u1216\OneDrive - Groupe Crédit Agricole\venvs\scorecard-sc-env312"
 .\Scripts\Activate
 cd "C:\Users\u1216\projects\scorecard-sc"
 ```
