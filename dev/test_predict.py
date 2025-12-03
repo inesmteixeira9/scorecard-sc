@@ -4,12 +4,9 @@ import logging
 import os
 import json
 from decimal import Decimal
-from dotenv import load_dotenv
 import pprint
 
-load_dotenv()
-debug_str = os.getenv('DEBUG', 'False')  # Provide a default if not set
-debug_mode = debug_str.lower() in ('true', '1', 'yes', 'on')
+debug_mode = False
 
 testing_logger = logging.getLogger()
 
