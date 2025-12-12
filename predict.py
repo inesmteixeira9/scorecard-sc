@@ -9,6 +9,7 @@ from scorecard_tools import build_features as bf
 import os
 logger = logging.getLogger()
 logger.setLevel(os.environ['LOG_LEVEL'] or 'INFO')
+# logger.setLevel('INFO')
 
 #
 #Endpoint should be called with the model_name and external_id as a parameter
@@ -19,7 +20,10 @@ def run_model(event, context):
         model_name = event['queryStringParameters'].get('model_name')
         external_id = event['queryStringParameters'].get('external_id')
         
-        req_body = event['body']
+        if isinstance(event['body'], dict):
+            req_body = event['body']
+        else:
+            req_body = json.loads(event['body'])
         
         logger.info(f"Starting model {model_name} for externalID {external_id}")
         ## O vosso modelo corre aqui
